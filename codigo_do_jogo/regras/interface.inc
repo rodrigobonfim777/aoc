@@ -1,4 +1,4 @@
-global _jogo_iniciar, _jogo_tecla, _jogo_soltar, _jogo_tick, _jogo_consultar, _jogo_clicar
+global _jogo_iniciar, _jogo_tecla, _jogo_soltar, _jogo_tick, _jogo_consultar
 global _jogo_intervalo, _jogo_quadros_passo, _jogo_quadros_guarda, _jogo_menu
 
 section .text align=16
@@ -29,25 +29,6 @@ _jogo_soltar:
  jne .fim
  mov dword [tecla_movimento],0
 .fim:
- ret
-
-_jogo_clicar:
- cmp dword [estado],MENU_FASES
- jne .ignorar
- push esi
- push edi
- push ebx
- push ebp
- mov eax,[esp+20]
- call escolher_fase
- pop ebp
- pop ebx
- pop edi
- pop esi
- mov eax,1
- ret
-.ignorar:
- xor eax,eax
  ret
 
 _jogo_tick:
@@ -144,7 +125,7 @@ teclado:
  jb .fase_teste
 %endif
  cmp dword [estado],MENU_FASES
- je .fim
+ je escolher_fase          ; No menu, as teclas 1 a 4 escolhem a fase.
  cmp eax,'R'
  je reiniciar
  cmp eax,13

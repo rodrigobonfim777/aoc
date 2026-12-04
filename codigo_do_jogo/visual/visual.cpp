@@ -9,7 +9,6 @@ void jogo_iniciar();
 void jogo_tecla(unsigned tecla);
 void jogo_soltar(unsigned tecla);
 int jogo_tick();
-int jogo_clicar(unsigned coordenadas);
 extern const char musica_pcm[];
 extern const DWORD musica_bytes;
 extern int jogo_estado;
@@ -120,14 +119,6 @@ LRESULT CALLBACK procedimento(HWND janela, UINT mensagem, WPARAM tecla, LPARAM d
     case WM_KEYUP:
         jogo_soltar(static_cast<unsigned>(tecla));
         return 0;
-    case WM_LBUTTONDOWN:
-        // O Assembly valida a fase e a área clicada antes de trocar de mapa.
-        if (jogo_clicar(static_cast<unsigned>(dados))) {
-            sincronizarMusica();
-            InvalidateRect(janela, nullptr, FALSE);
-            return 0;
-        }
-        break;
     case WM_TIMER:
         if (tecla == timerJogo) {
             // O relógio é da janela. A lógica do tick continua em Assembly.

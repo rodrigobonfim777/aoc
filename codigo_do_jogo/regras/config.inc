@@ -18,7 +18,7 @@
 %define TOTAL_FASES 4
 %define MENU_FASES 4
 
-; Geometria lógica do menu. O clique chega em coordenadas 2x da janela.
+; Geometria lógica usada para desenhar o menu de fases.
 %define BOTAO_X 52
 %define BOTAO_Y 80
 %define BOTAO_LARGURA (COLS*16-2*BOTAO_X)
