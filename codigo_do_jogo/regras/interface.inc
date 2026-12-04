@@ -52,12 +52,13 @@ _jogo_clicar:
 
 _jogo_tick:
  ; EAX devolve 1 quando qualquer atualização pede um novo desenho.
+ ; As chamadas são sequenciais: primeiro a dupla, depois a patrulha.
  push ebx
  push esi
  push edi
  push ebp
  call avancar_animacao
- push eax
+ push eax                    ; preserva a resposta da dupla antes da segunda chamada
  call atualizar_guarda
  pop edx
  or eax,edx
