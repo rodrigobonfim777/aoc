@@ -10,7 +10,7 @@
 %define RIGHT_START (13*COLS+17)
 ; Duração de um passo em ticks. Cada tick é solicitado a cada 16 ms.
 %define QUADROS_PASSO 7
-%define QUADROS_GUARDA 40
+%define QUADROS_GUARDA 28
 %define INTERVALO_QUADRO 16
 %define QUADROS_PERSONAGEM 4
 %define FASE_PRAIA 2
