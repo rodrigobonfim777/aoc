@@ -273,7 +273,7 @@ void desenharCaixa(const Cena& cena) {
     } else if (cena.fase == faseBonus) {
         textoCentral("JOGO ZERADO", 94, 2);
         textoCentral("A DUPLA CONQUISTOU A COROA", 118, 1, true);
-        textoCentral("CLIQUE ENTER PARA ABRIR O MENU DE FASES", 151, 1, true);
+        textoCentral("PRESSIONE ENTER PARA ABRIR O MENU", 151, 1, true);
     } else {
         textoCentral("FASE CONCLUIDA", 94, 2);
         if (cena.fase == 0) {
@@ -291,6 +291,7 @@ void desenharCaixa(const Cena& cena) {
 
 void desenharMenu() {
     textoCentral("MENU DE FASES", 48, 2);
+    textoCentral("PRESSIONE 1 A 4 PARA ESCOLHER", 68);
     const char* const fases[] = {"FASE 1 - PRISAO", "FASE 2 - MUSEU", "FASE 3 - PRAIA", "FASE 4 - BONUS"};
     int y = jogo_menu.y;
     for (const auto* fase : fases) {

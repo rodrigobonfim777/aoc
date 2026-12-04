@@ -55,7 +55,7 @@ atualizar_um_guarda:
  call direcao_do_deslocamento
  mov [ebp+guarda.direcao],ecx            ; guarda a direção pro desenho
 .duracao:
- mov dword [ebp+guarda.quadros],QUADROS_GUARDA; contador recebe 40
+ mov dword [ebp+guarda.quadros],QUADROS_GUARDA ; contador recebe 28
 .transicao:
  ; Um destino diferente da origem indica animação em andamento.
  mov eax,[ebp+guarda.origem]

@@ -5,6 +5,8 @@
 ; Configuração da fase ativa, copiada da tabela em mapas.inc no reinício.
 ; Prepara a partida, carregando as posicoes iniciais, usado em fase.inc
 
+global _jogo_tentativa, _jogo_estado
+_jogo_tentativa dd 0
 fase dd 0                                ; 0 cadeia, 1 museu, 2 praia, 3 bônus
 tamanho_mapa dd 0                        ; guarda quantas casas o mapa tem que são 19 colunas e 15 linhas
 pos_porta dd 0                           ; guarda a posição da porta
@@ -23,6 +25,7 @@ diamante_coletado dd 0                   ; 0 significa que ainda não foi coleta
 diamantes_bonus dd 0                     ; quantas joias foram recolhidas
 ; Ponteiro para um aviso temporário, ou zero quando não há aviso.
 aviso_coleta dd 0
+_jogo_estado:
 estado dd 0                              ; 0 jogando, 1 pausa, 2 vitória, 3 derrota, 4 menu
 motivo_derrota dd 0                      ; 1/2 guarda pegou homem/mulher; 3 dupla presa; 4/5 Patife/Pilantra sem resgate
 

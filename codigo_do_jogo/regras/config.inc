@@ -10,7 +10,7 @@
 %define RIGHT_START (13*COLS+17)
 ; Duração de um passo em ticks. Cada tick é solicitado a cada 16 ms.
 %define QUADROS_PASSO 7
-%define QUADROS_GUARDA 40
+%define QUADROS_GUARDA 28
 %define INTERVALO_QUADRO 16
 %define QUADROS_PERSONAGEM 4
 %define FASE_PRAIA 2
@@ -18,7 +18,7 @@
 %define TOTAL_FASES 4
 %define MENU_FASES 4
 
-; Geometria lógica do menu. O clique chega em coordenadas 2x da janela.
+; Geometria lógica usada para desenhar o menu de fases.
 %define BOTAO_X 52
 %define BOTAO_Y 80
 %define BOTAO_LARGURA (COLS*16-2*BOTAO_X)
